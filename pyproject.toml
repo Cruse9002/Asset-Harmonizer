@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=78.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asset-harmonizer"
+version = "1.0.0"
+description = "100% free local non-AI 2D sprite & audio generator and style-harmonization FastMCP server"
+requires-python = ">=3.11"
+dependencies = [
+    "cairosvg>=2.7.1",
+    "fastmcp>=4.0.0",
+    "ffmpeg-normalize>=1.29.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.19.0",
+    "opencv-python>=4.10.0",
+    "pedalboard>=0.9.16",
+    "pillow>=10.4.0",
+    "pixeloe>=1.0.0",
+    "pyfxr>=0.3.0",
+    "pyloudnorm>=0.1.1",
+    "rembg>=2.0.59",
+    "resvg-py>=0.2.0",
+    "scikit-image>=0.24.0",
+    "scipy>=1.14.0",
+    "soundfile>=0.12.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

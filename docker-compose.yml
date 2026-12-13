@@ -1,0 +1,47 @@
+name: asset-harmonizer
+
+volumes:
+  rembg_models:
+    external: true
+    name: asset-pipeline-docker_rembg_models
+  rembg_cache:
+    external: true
+    name: asset-pipeline-docker_rembg_cache
+
+services:
+  asset-harmonizer:
+    build:
+      context: .
+      target: "${BUILD_TARGET:-dev}"
+    container_name: asset-harmonizer
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8788:8788"
+    environment:
+      HOST_WORKSPACE_ROOT: "${HOST_WORKSPACE_ROOT}"
+      CONTAINER_WORKSPACE_ROOT: "${CONTAINER_WORKSPACE_ROOT:-/workspace}"
+      WORKSPACE_ROOTS: "${WORKSPACE_ROOTS:-}"
+      U2NET_HOME: "/root/.u2net"
+      REMBG_HOME: "/root/.rembg"
+      MCP_TRANSPORT: "http"
+      MCP_HOST: "0.0.0.0"
+      MCP_PORT: "8788"
+      MCP_PATH: "/mcp"
+      OMP_NUM_THREADS: "${OMP_NUM_THREADS:-2}"
+      OPENBLAS_NUM_THREADS: "${OPENBLAS_NUM_THREADS:-2}"
+      MKL_NUM_THREADS: "${MKL_NUM_THREADS:-2}"
+      NUMEXPR_NUM_THREADS: "${NUMEXPR_NUM_THREADS:-2}"
+      TORCH_NUM_THREADS: "${TORCH_NUM_THREADS:-2}"
+      ORT_INTRA_OP_THREADS: "${ORT_INTRA_OP_THREADS:-2}"
+      REMBG_CACHE_SIZE: "${REMBG_CACHE_SIZE:-2}"
+    volumes:
+      - "${HOST_WORKSPACE_ROOT}:/workspace"
+      - "${HOST_PROJECTS_ROOT}:/projects"
+      - rembg_models:/root/.u2net
+      - rembg_cache:/root/.rembg
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
